@@ -1,0 +1,44 @@
+:root {
+  --bg: #f3f6f4;
+  --text: #17211d;
+  --primary: #14503c;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  background: "red";
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 200px;
+  padding: 16px;
+  background: var(--primary);
+}
+
+nav button {
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+  background: rgb(255 255 255 / 18%);
+}
+
+main {
+  flex: 1;
+  padding: 32px;
+}

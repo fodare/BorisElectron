@@ -1,14 +1,14 @@
 {
   "name": "boriselectron",
   "productName": "boriselectron",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "My Electron application description",
+  "description": "Private Electron app to help track notes, credentials and finances.",
   "keywords": [],
   "license": "MIT",
+  "type": "module",
   "author": {
-    "name": "fodare",
-    "email": "hellobosun@outlook.com"
+    "name": "däre"
   },
   "main": "./src/index.js",
   "scripts": {
@@ -16,7 +16,8 @@
     "package": "electron-forge package",
     "make": "electron-forge make",
     "release": "electron-forge release",
-    "lint": "echo \"No linting configured\""
+    "lint": "echo \"No linting configured\"",
+    "dev": "nodemon --exec electron-forge start"
   },
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1"
@@ -30,6 +31,7 @@
     "@electron-forge/plugin-auto-unpack-natives": "^8.1.2",
     "@electron-forge/plugin-fuses": "^8.1.2",
     "@electron/fuses": "^2.1.3",
-    "electron": "45.8.2"
+    "electron": "45.8.2",
+    "nodemon": "^3.1.15"
   }
 }
