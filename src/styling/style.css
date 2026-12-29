@@ -8,7 +8,7 @@ body {
   margin: 0;
   display: flex;
   min-height: 100vh;
-  background: "red";
+  background: var(--bg);
   color: var(--text);
   font-family: system-ui, sans-serif;
 }
