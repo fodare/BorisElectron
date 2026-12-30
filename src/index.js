@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const createWindow = () => {
-  const preloadPath = path.join(__dirname, "scripts", "preload.js");
+  const preloadPath = path.join(__dirname, "scripts", "preload.cjs");
   const mainWindow = new BrowserWindow({
     width: DEFAULTAPPWIDTH,
     height: DEFAULTAPPHEIGHT,
