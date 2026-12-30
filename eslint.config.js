@@ -7,7 +7,7 @@ export default [
   },
 
   {
-    files: ["src/index.js"],
+    files: ["src/index.js", "src/main/**/*.js", "tests/**/*.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",

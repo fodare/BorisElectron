@@ -1,6 +1,6 @@
 {
   "name": "boriselectron",
-  "productName": "boriselectron",
+  "productName": "Boris",
   "version": "2.0.0",
   "private": true,
   "description": "Private Electron app to help track notes, credentials and finances.",
@@ -20,7 +20,8 @@
     "lint:fix": "eslint . --fix",
     "dev": "nodemon --exec electron-forge start",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "node --test"
   },
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1"
