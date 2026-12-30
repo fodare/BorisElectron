@@ -1,6 +1,5 @@
 import { ipcMain } from "electron";
 
-// Every request goes through here: same checks, same reply shape.
 export function handle(channel, action) {
   ipcMain.handle(channel, (event, ...args) => {
     try {
