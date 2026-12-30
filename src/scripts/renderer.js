@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const buttons = document.querySelectorAll("nav button");
+  const buttons = document.querySelectorAll("nav button[data-view]");
   const views = document.querySelectorAll("main section");
 
   function showView(name) {

@@ -6,6 +6,7 @@ export default [
     ignores: ["node_modules/**", "out/**", "release/**", "coverage/**", "dist/**"],
   },
 
+  // Main process and tests
   {
     files: ["src/index.js", "src/main/**/*.js", "tests/**/*.js"],
     languageOptions: {
@@ -20,8 +21,9 @@ export default [
     },
   },
 
+  // Electron renderer scripts
   {
-    files: ["src/scripts/renderer.js"],
+    files: ["src/scripts/**/*.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
@@ -34,20 +36,7 @@ export default [
     },
   },
 
-  {
-    files: ["src/scripts/**/*.cjs"],
-    languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "commonjs",
-      globals: {
-        ...globals.node,
-      },
-    },
-    rules: {
-      ...js.configs.recommended.rules,
-    },
-  },
-
+  // Root-level JavaScript files
   {
     files: ["*.js"],
     languageOptions: {

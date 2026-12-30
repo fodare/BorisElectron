@@ -17,21 +17,34 @@
     <title>Boris</title>
   </head>
   <body>
-    <nav>
-      <button type="button" data-view="overview">Overview</button>
-      <button type="button" data-view="transactions">Transactions</button>
-      <button type="button" data-view="wallets">Wallets</button>
-      <button type="button" data-view="passwords">Passwords</button>
-      <button type="button" data-view="notes">Notes</button>
-    </nav>
+    <form id="auth" hidden>
+      <h1 id="auth-title">Boris</h1>
+      <p id="auth-help" hidden>If you forget this password, your data cannot be recovered.</p>
+      <label>Master password <input id="password" type="password" required /></label>
+      <label id="repeat-field" hidden>Repeat password <input id="repeat" type="password" /></label>
+      <p id="auth-error" role="alert"></p>
+      <button type="submit" id="auth-submit">Unlock</button>
+    </form>
 
-    <main>
-      <section id="overview"><h1>Overview</h1></section>
-      <section id="transactions" hidden><h1>Transactions</h1></section>
-      <section id="wallets" hidden><h1>Wallets</h1></section>
-      <section id="passwords" hidden><h1>Passwords</h1></section>
-      <section id="notes" hidden><h1>Notes</h1></section>
-    </main>
+    <div id="app" hidden>
+      <nav>
+        <button type="button" data-view="overview">Overview</button>
+        <button type="button" data-view="transactions">Transactions</button>
+        <button type="button" data-view="wallets">Wallets</button>
+        <button type="button" data-view="passwords">Passwords</button>
+        <button type="button" data-view="notes">Notes</button>
+        <button type="button" id="lock">Lock</button>
+      </nav>
+
+      <main>
+        <section id="overview"><h1>Overview</h1></section>
+        <section id="transactions" hidden><h1>Transactions</h1></section>
+        <section id="wallets" hidden><h1>Wallets</h1></section>
+        <section id="passwords" hidden><h1>Passwords</h1></section>
+        <section id="notes" hidden><h1>Notes</h1></section>
+      </main>
+    </div>
     <script src="./scripts/renderer.js"></script>
+    <script src="./scripts/auth.js"></script>
   </body>
 </html>

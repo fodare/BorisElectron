@@ -42,3 +42,46 @@ main {
   flex: 1;
   padding: 32px;
 }
+
+[hidden] {
+  display: none !important;
+}
+
+#app {
+  display: flex;
+  flex: 1;
+}
+
+#auth {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 320px;
+  margin: auto;
+}
+
+#auth label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#auth input,
+#auth button {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  font: inherit;
+}
+
+#auth button {
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+#auth-error {
+  min-height: 1.2em;
+  margin: 0;
+  color: #a32231;
+}

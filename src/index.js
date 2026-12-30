@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mkdirSync } from "node:fs";
 import { openDatabase } from "./main/database.js";
+import { registerAuthHandlers } from "./main/ipc/auth.js";
 
 const DEFAULTAPPWIDTH = 800;
 const DEFAULTAPPHEIGHT = 600;
@@ -45,13 +46,13 @@ app.whenReady().then(() => {
       mkdirSync(folder, { recursive: true });
       const file = path.join(folder, "boris.db");
       db = openDatabase(file);
-      if (!app.isPackaged) console.log("Database:", file);
+      if (!app.isPackaged) console.log("Database file is located at:", file);
     } catch (error) {
       dialog.showErrorBox("Boris cannot open its data", error.message);
       app.quit();
       return;
     }
-
+    registerAuthHandlers(db);
     createWindow();
 
     app.on("activate", () => {
