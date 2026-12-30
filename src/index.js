@@ -13,7 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 if (!app.isPackaged) {
-  app.setPath("userData", path.join(app.getPath("appData", "boris-dev")));
+  app.setPath("userData", path.join(app.getPath("appData"), "boris-dev"));
 }
 let db;
 
