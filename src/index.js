@@ -1,6 +1,8 @@
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, dialog } from "electron";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { mkdirSync } from "node:fs";
+import { openDatabase } from "./main/database.js";
 
 const DEFAULTAPPWIDTH = 800;
 const DEFAULTAPPHEIGHT = 600;
@@ -9,6 +11,11 @@ const MINIMUMAPPHEIGHT = 300;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+if (!app.isPackaged) {
+  app.setPath("userData", path.join(app.getPath("appData", "boris-dev")));
+}
+let db;
 
 const createWindow = () => {
   const preloadPath = path.join(__dirname, "scripts", "preload.cjs");
@@ -32,13 +39,35 @@ const createWindow = () => {
 };
 
 app.whenReady().then(() => {
-  createWindow();
-
-  app.on("activate", () => {
-    if (BrowserWindow.getAllWindows().length === 0) {
-      createWindow();
+  const start = () => {
+    try {
+      const folder = app.getPath("userData");
+      mkdirSync(folder, { recursive: true });
+      const file = path.join(folder, "boris.db");
+      db = openDatabase(file);
+      if (!app.isPackaged) console.log("Database:", file);
+    } catch (error) {
+      dialog.showErrorBox("Boris cannot open its data", error.message);
+      app.quit();
+      return;
     }
-  });
+
+    createWindow();
+
+    app.on("activate", () => {
+      if (BrowserWindow.getAllWindows().length === 0) {
+        createWindow();
+      }
+    });
+  };
+
+  if (app.requestSingleInstanceLock()) {
+    app.on("second-instance", () => BrowserWindow.getAllWindows()[0]?.focus());
+    app.on("will-quit", () => db?.close());
+    app.whenReady().then(start);
+  } else {
+    app.quit();
+  }
 });
 
 app.on("window-all-closed", () => {
