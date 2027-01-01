@@ -42,7 +42,25 @@
       </nav>
 
       <main>
-        <section id="overview"><h1>Overview</h1></section>
+        <section id="overview">
+          <h1>Overview</h1>
+          <p id="overview-text"></p>
+        </section>
+        <section id="wallets" hidden>
+          <h1>Wallets</h1>
+          <form id="wallet-form">
+            <input
+              name="walletName"
+              placeholder="New wallet, e.g. Home"
+              aria-label="Wallet name"
+              required
+            />
+            <button type="submit">Add wallet</button>
+          </form>
+          <p id="wallet-error" role="alert"></p>
+          <ul id="wallet-list"></ul>
+        </section>
+
         <section id="transactions" hidden>
           <h1>Transactions</h1>
           <form id="tx-form">
@@ -78,6 +96,7 @@
     <script src="./scripts/renderer.js"></script>
     <script src="./scripts/notes.js"></script>
     <script src="./scripts/transactions.js"></script>
+    <script src="./scripts/wallets.js"></script>
     <script src="./scripts/auth.js"></script>
   </body>
 </html>

@@ -6,6 +6,7 @@ import { openDatabase } from "./main/database.js";
 import { registerAuthHandlers } from "./main/ipc/auth.js";
 import { registerNoteHandlers } from "./main/ipc/notes.js";
 import { registerTransactionHandlers } from "./main/ipc/transactions.js";
+import { registerWalletHandlers } from "./main/ipc/wallets.js";
 
 const DEFAULTAPPWIDTH = 800;
 const DEFAULTAPPHEIGHT = 600;
@@ -57,6 +58,7 @@ app.whenReady().then(() => {
     registerAuthHandlers(db);
     registerNoteHandlers(db);
     registerTransactionHandlers(db);
+    registerWalletHandlers(db);
     createWindow();
 
     app.on("activate", () => {
