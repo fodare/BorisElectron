@@ -4,12 +4,13 @@ import { FuseV1Options, FuseVersion } from "@electron/fuses";
 export default {
   packagerConfig: {
     asar: true,
+    executableName: "boris",
   },
   rebuildConfig: {},
   makers: [
     {
       name: "@electron-forge/maker-squirrel",
-      config: {},
+      config: { exe: "boris.exe" },
     },
     {
       name: "@electron-forge/maker-zip",
@@ -17,11 +18,11 @@ export default {
     },
     {
       name: "@electron-forge/maker-deb",
-      config: {},
+      config: { options: { bin: "boris" } },
     },
     {
       name: "@electron-forge/maker-rpm",
-      config: {},
+      config: { options: { bin: "boris" } },
     },
   ],
   plugins: [

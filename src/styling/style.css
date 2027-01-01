@@ -281,3 +281,177 @@ li {
 #wallet-list input {
   width: 90px;
 }
+
+/* ---------- Match the mock-up ---------- */
+#auth label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+}
+
+/* Add button first, search underneath. */
+.toolbar {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+}
+
+.toolbar input {
+  flex: none;
+}
+
+/* Table columns for transactions and passwords. Buttons come last. */
+.head,
+#tx-list li,
+#pw-list li {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+.head {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 700;
+}
+
+#transactions .head {
+  grid-template-columns: 1fr 1.4fr 1fr 168px;
+}
+
+#tx-list li {
+  grid-template-columns: 1fr 1.4fr 1fr 80px 80px;
+}
+
+#passwords .head {
+  grid-template-columns: 1fr 1.4fr 1fr 240px;
+}
+
+#pw-list li {
+  grid-template-columns: 1fr 1.4fr 1fr 74px 74px 76px;
+}
+
+#tx-list button:first-of-type,
+#pw-list button:first-of-type {
+  margin-left: 0;
+}
+
+/* Wallets as cards with a large amount. */
+#wallet-list li {
+  align-content: flex-start;
+}
+
+#wallet-list span {
+  width: 100%;
+  color: var(--muted);
+}
+
+#wallet-list strong {
+  width: 100%;
+  color: var(--primary);
+  font-size: 20px;
+}
+
+/* Notes: titles on the left, editor on the right. */
+#notes:not([hidden]) {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 16px;
+  align-content: start;
+}
+
+#notes h1,
+#notes .toolbar {
+  grid-column: 1 / -1;
+}
+
+#note-list {
+  grid-column: 1;
+  align-self: start;
+}
+
+#note-form {
+  grid-column: 2;
+  align-self: start;
+  margin: 0;
+}
+
+#note-form textarea {
+  min-height: 260px;
+}
+
+/* ---------- Wallets page ---------- */
+#wallet-summary {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#wallet-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+#wallet-list li {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+#wallet-list small {
+  color: var(--muted);
+}
+
+#wallet-list progress {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  appearance: none;
+}
+
+#wallet-list progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+#wallet-list progress::-webkit-progress-value {
+  background: var(--primary);
+}
+
+#wallet-list button.link {
+  align-self: flex-end;
+  padding: 0;
+  border: 0;
+  font-size: 12px;
+}
+
+#app-version {
+  margin-top: 8px;
+  color: rgb(255 255 255 / 70%);
+  text-align: center;
+}
+
+#settings h2 {
+  margin: 24px 0 8px;
+  font-size: 15px;
+}
+
+.path {
+  overflow-wrap: anywhere;
+  user-select: text;
+}

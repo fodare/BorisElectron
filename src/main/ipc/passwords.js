@@ -22,7 +22,8 @@ export function registerPasswordHandlers(db) {
     const password = String(input?.password ?? "") || (id ? find(id).password : "");
     if (!name || !password) throw new Error("Enter a name and a password.");
 
-    const entry = { name, username, password };
+    const entry = { ...(id ? find(id) : {}), name, username, password };
+    delete entry.id;
     if (id) updateRecord(db, "passwords", getKey(), id, entry);
     else createRecord(db, "passwords", getKey(), entry);
   });

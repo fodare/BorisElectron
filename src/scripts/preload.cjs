@@ -1,11 +1,18 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("boris", {
+  version: () => ipcRenderer.invoke("app:version"),
+  paths: () => ipcRenderer.invoke("app:paths"),
   status: () => ipcRenderer.invoke("auth:status"),
   createVault: (password) => ipcRenderer.invoke("auth:create", password),
   unlock: (password) => ipcRenderer.invoke("auth:unlock", password),
   lock: () => ipcRenderer.invoke("auth:lock"),
   onLocked: (callback) => ipcRenderer.on("auth:locked", () => callback()),
+  data: {
+    export: () => ipcRenderer.invoke("data:export"),
+    restore: (password) => ipcRenderer.invoke("data:restore", password),
+    import: (oldPassword) => ipcRenderer.invoke("data:import", oldPassword),
+  },
   notes: {
     list: () => ipcRenderer.invoke("notes:list"),
     create: (note) => ipcRenderer.invoke("notes:create", note),
@@ -19,8 +26,9 @@ contextBridge.exposeInMainWorld("boris", {
   },
   wallets: {
     summary: () => ipcRenderer.invoke("wallets:summary"),
-    create: (name) => ipcRenderer.invoke("wallets:create", name),
-    move: (id, cents) => ipcRenderer.invoke("wallets:move", id, cents),
+    create: (name, target) => ipcRenderer.invoke("wallets:create", name, target),
+    setTarget: (id, target) => ipcRenderer.invoke("wallets:target", id, target),
+    move: (action, id, amount) => ipcRenderer.invoke("wallets:move", action, id, amount),
     remove: (id) => ipcRenderer.invoke("wallets:delete", id),
   },
   passwords: {

@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const pages = [
     { view: "transactions", form: "tx-form", list: "tx-list", add: "Add entry" },
-    { view: "wallets", form: "wallet-form", list: "wallet-list", add: "Add wallet" },
     { view: "passwords", form: "pw-form", list: "pw-list", add: "Add password" },
     { view: "notes", form: "note-form", list: "note-list", add: "Add note" },
   ];

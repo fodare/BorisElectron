@@ -17,8 +17,12 @@ export function registerTransactionHandlers(db) {
   const table = "transactions";
   handle("tx:list", () => listRecords(db, table, getKey()));
   handle("tx:save", (id, input) => {
-    if (id) updateRecord(db, table, getKey(), String(id), clean(input));
-    else createRecord(db, table, getKey(), clean(input));
+    if (id) {
+      const old = listRecords(db, table, getKey()).find((item) => item.id === id);
+      const entry = { ...old, ...clean(input) };
+      delete entry.id;
+      updateRecord(db, table, getKey(), String(id), entry);
+    } else createRecord(db, table, getKey(), clean(input));
   });
   handle("tx:delete", (id) => {
     getKey();

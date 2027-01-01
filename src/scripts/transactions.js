@@ -11,6 +11,12 @@ document.addEventListener("DOMContentLoaded", () => {
     errorText.textContent = "";
   }
 
+  function cell(text) {
+    const span = document.createElement("span");
+    span.textContent = text;
+    return span;
+  }
+
   function makeButton(label, onClick) {
     const button = document.createElement("button");
     button.type = "button";
@@ -51,7 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
         else await finish(await window.boris.transactions.remove(tx.id));
       });
       item.append(
-        `${tx.date}  ${tx.category}  ${sign}${money.format(tx.cents / 100)} `,
+        cell(tx.date),
+        cell(tx.category),
+        cell(sign + money.format(tx.cents / 100)),
         makeButton("Edit", () => edit(tx)),
         remove,
       );

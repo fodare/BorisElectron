@@ -4,11 +4,13 @@ import { fileURLToPath } from "node:url";
 import { mkdirSync } from "node:fs";
 import { openDatabase } from "./main/database.js";
 import { registerAuthHandlers } from "./main/ipc/auth.js";
+import { registerDataHandlers } from "./main/ipc/data.js";
 import { registerNoteHandlers } from "./main/ipc/notes.js";
 import { registerTransactionHandlers } from "./main/ipc/transactions.js";
 import { registerWalletHandlers } from "./main/ipc/wallets.js";
 import { registerPasswordHandlers } from "./main/ipc/passwords.js";
 import { startAutoLock } from "./main/autolock.js";
+import { handle } from "./main/ipc/handle.js";
 
 const DEFAULTAPPWIDTH = 800;
 const DEFAULTAPPHEIGHT = 600;
@@ -59,6 +61,12 @@ app.whenReady().then(() => {
     }
     registerAuthHandlers(db);
     registerNoteHandlers(db);
+    handle("app:version", () => app.getVersion());
+    handle("app:paths", () => {
+      const folder = app.getPath("userData");
+      return { folder, database: path.join(folder, "boris.db") };
+    });
+    registerDataHandlers(db);
     registerTransactionHandlers(db);
     registerWalletHandlers(db);
     registerPasswordHandlers(db);

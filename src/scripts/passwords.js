@@ -13,6 +13,12 @@ document.addEventListener("DOMContentLoaded", () => {
     message.textContent = "";
   }
 
+  function cell(text) {
+    const span = document.createElement("span");
+    span.textContent = text;
+    return span;
+  }
+
   function makeButton(label, onClick) {
     const button = document.createElement("button");
     button.type = "button";
@@ -28,7 +34,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const items = matches.map((entry) => {
       const item = document.createElement("li");
       item.append(
-        `${entry.name} (${entry.username}) `,
+        cell(entry.name),
+        cell(entry.username),
+        cell("••••••••"),
         makeButton("Copy", async () => {
           const result = await window.boris.passwords.copy(entry.id);
           message.textContent = result.ok ? "Copied. Clears in 30 seconds." : result.error;

@@ -20,3 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   showView("overview");
 });
+
+window.boris.version().then((result) => {
+  if (result.ok) document.getElementById("app-version").textContent = `Version ${result.data}`;
+});
