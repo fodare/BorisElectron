@@ -17,8 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
   async function load() {
     const result = await window.boris.wallets.summary();
     if (!result.ok) return;
-    const { wallets, total, saved, available } = result.data;
-    overview.textContent = `Balance ${money(total)} | In wallets ${money(saved)} | Available ${money(available)}`;
+    const { wallets, saved, available } = result.data;
+    //overview.textContent = `Balance ${money(total)} | In wallets ${money(saved)} | Available ${money(available)}`;
+    overview.textContent = `In wallets ${money(saved)} | Available ${money(available)}`;
 
     const items = wallets.map((wallet) => {
       const amount = document.createElement("input");

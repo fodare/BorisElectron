@@ -132,3 +132,226 @@ nav #lock {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+body {
+  font-size: 14px;
+}
+main {
+  padding: 24px;
+}
+main section {
+  max-width: 760px;
+  margin: 0 auto;
+}
+h1 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  text-align: center;
+}
+
+main input,
+main select,
+main textarea,
+main button {
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid #cdd8d2;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+main button {
+  color: var(--primary);
+  cursor: pointer;
+}
+main button:hover {
+  background: #e7efeb;
+}
+main button.primary,
+main button[type="submit"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+main button.danger {
+  color: #a32231;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+  margin-bottom: 8px;
+  background: var(--bg);
+}
+.toolbar input {
+  flex: 1;
+}
+
+#tx-form,
+#wallet-form,
+#pw-form,
+#note-form {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: none;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #dbe4df;
+  border-radius: 12px;
+  background: white;
+}
+#note-form {
+  flex-direction: column;
+}
+#note-new {
+  display: none;
+}
+
+main ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+main li,
+#overview-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #dbe4df;
+  border-radius: 12px;
+  background: white;
+}
+#tx-list button:first-of-type,
+#pw-list button:first-of-type,
+#wallet-list input {
+  margin-left: auto;
+}
+#wallet-list input {
+  width: 110px;
+}
+#note-list button {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  text-align: left;
+}
+/* ---------- Boris v2 desktop design ---------- */
+nav {
+  width: 220px;
+  padding: 24px 16px;
+}
+nav .brand {
+  padding: 0 12px 16px;
+  color: white;
+  font-size: 20px;
+}
+nav button.active {
+  background: #2b6b55;
+}
+nav #lock {
+  justify-content: center;
+  border-color: white;
+  background: white;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+main {
+  padding: 32px;
+}
+main section {
+  max-width: none;
+}
+h1 {
+  font-size: 26px;
+  text-align: left;
+}
+
+.cards {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.card,
+#wallet-list li {
+  flex: 1;
+  padding: 18px;
+  border: 1px solid #dbe2de;
+  border-radius: 12px;
+  background: white;
+  color: #4f5d57;
+}
+.card strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--primary);
+  font-size: 26px;
+}
+
+#overview-text {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4f5d57;
+  text-align: left;
+}
+#overview-search {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #dbe2de;
+  text-align: left;
+}
+
+/* Lists look like the design's tables. */
+#tx-list,
+#pw-list,
+#note-list {
+  gap: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+}
+#tx-list li,
+#pw-list li,
+#note-list li {
+  border: 0;
+  border-bottom: 1px solid #dbe2de;
+  border-radius: 0;
+}
+
+#wallet-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+#wallet-list li {
+  align-content: flex-start;
+}
+#wallet-list input {
+  margin-left: 0;
+}
+
+#auth {
+  width: 420px;
+}
+#auth h1 {
+  text-align: left;
+}
