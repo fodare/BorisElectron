@@ -1,128 +1,140 @@
 :root {
   --bg: #f3f6f4;
+  --surface: #ffffff;
   --text: #17211d;
+  --muted: #4f5d57;
   --primary: #14503c;
+  --active: #2b6b55;
+  --border: #dbe2de;
+  --input-border: #8a9891;
+  --danger: #a32231;
+  --radius: 8px;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, sans-serif;
-}
-
-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 200px;
-  padding: 16px;
-  background: var(--primary);
-}
-
-nav button {
-  padding: 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: white;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-nav button:hover,
-nav button.active {
-  background: rgb(255 255 255 / 18%);
-}
-
-main {
-  flex: 1;
-  padding: 32px;
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
 }
 
 [hidden] {
   display: none !important;
 }
 
+body {
+  display: flex;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+/* ---------- Controls ---------- */
+input,
+select,
+textarea,
+button {
+  padding: 6px 10px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+button {
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+button.primary,
+button[type="submit"] {
+  background: var(--primary);
+  color: white;
+}
+
+button.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+[role="alert"] {
+  color: var(--danger);
+}
+
+p:empty {
+  display: none;
+}
+
+/* ---------- Login ---------- */
+#auth {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 340px;
+  margin: auto;
+}
+
+/* ---------- Layout and menu ---------- */
 #app {
   display: flex;
   flex: 1;
 }
 
-#auth {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 320px;
-  margin: auto;
-}
-
-#auth label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-#auth input,
-#auth button {
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid var(--primary);
-  font: inherit;
-}
-
-#auth button {
-  background: var(--primary);
-  color: white;
-  cursor: pointer;
-}
-
-#auth-error {
-  min-height: 1.2em;
-  margin: 0;
-  color: #a32231;
-}
-
-#note-list {
-  padding: 0;
-  list-style: none;
-}
-
-#note-list button {
-  margin-bottom: 4px;
-}
-
-#note-form {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  max-width: 480px;
-}
-
-#note-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 100%;
-}
-
 nav {
   position: sticky;
   top: 0;
-  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 190px;
   height: 100vh;
+  padding: 20px 12px;
+  background: var(--primary);
+}
+
+nav .brand {
+  padding: 0 10px 12px;
+  color: white;
+  font-size: 17px;
+}
+
+nav button {
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-weight: 400;
+  text-align: left;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--active);
 }
 
 nav #lock {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-top: auto;
-  border: 1px solid rgb(255 255 255 / 40%);
+  background: white;
+  color: var(--primary);
+  font-weight: 600;
 }
 
 #lock svg {
@@ -132,226 +144,140 @@ nav #lock {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-body {
-  font-size: 14px;
-}
+
 main {
+  flex: 1;
+  min-width: 0;
   padding: 24px;
 }
-main section {
-  max-width: 760px;
-  margin: 0 auto;
-}
-h1 {
-  margin: 0 0 20px;
-  font-size: 20px;
-  text-align: center;
-}
 
-main input,
-main select,
-main textarea,
-main button {
-  box-sizing: border-box;
-  padding: 8px 12px;
-  border: 1px solid #cdd8d2;
-  border-radius: 8px;
-  background: white;
-  font: inherit;
-}
-main button {
-  color: var(--primary);
-  cursor: pointer;
-}
-main button:hover {
-  background: #e7efeb;
-}
-main button.primary,
-main button[type="submit"] {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: white;
-}
-main button.danger {
-  color: #a32231;
-}
-
+/* ---------- Toolbar, forms and cards ---------- */
 .toolbar {
   position: sticky;
   top: 0;
   display: flex;
   gap: 8px;
-  padding: 8px 0;
-  margin-bottom: 8px;
+  padding: 4px 0 12px;
   background: var(--bg);
 }
-.toolbar input {
+
+.toolbar input,
+#overview-search {
   flex: 1;
+  width: 100%;
+}
+
+#tx-form,
+#wallet-form,
+#pw-form,
+#note-form,
+.card,
+#wallet-list li {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
 }
 
 #tx-form,
 #wallet-form,
 #pw-form,
 #note-form {
-  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  max-width: none;
-  margin-bottom: 16px;
-  padding: 16px;
-  border: 1px solid #dbe4df;
-  border-radius: 12px;
-  background: white;
+  margin-bottom: 12px;
 }
-#note-form {
+
+#note-form,
+#note-form label {
   flex-direction: column;
 }
+
+#note-form label {
+  display: flex;
+  gap: 4px;
+}
+
+/* The "Add note" button in the toolbar replaces this one. */
 #note-new {
   display: none;
 }
 
-main ul {
+.cards {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card {
+  flex: 1;
+  color: var(--muted);
+}
+
+.card strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--primary);
+  font-size: 20px;
+}
+
+#overview-text {
+  color: var(--muted);
+}
+
+/* ---------- Tables and lists ---------- */
+table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th,
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+ul {
+  margin: 0;
   padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
   list-style: none;
 }
-main li,
-#overview-text {
+
+li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
-  border: 1px solid #dbe4df;
-  border-radius: 12px;
-  background: white;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
+
+/* Push each entry's buttons to the right. */
 #tx-list button:first-of-type,
-#pw-list button:first-of-type,
-#wallet-list input {
+#pw-list button:first-of-type {
   margin-left: auto;
 }
-#wallet-list input {
-  width: 110px;
-}
+
 #note-list button {
   width: 100%;
-  margin: 0;
   border: 0;
+  color: var(--text);
   text-align: left;
-}
-/* ---------- Boris v2 desktop design ---------- */
-nav {
-  width: 220px;
-  padding: 24px 16px;
-}
-nav .brand {
-  padding: 0 12px 16px;
-  color: white;
-  font-size: 20px;
-}
-nav button.active {
-  background: #2b6b55;
-}
-nav #lock {
-  justify-content: center;
-  border-color: white;
-  background: white;
-  color: var(--primary);
-  font-weight: 600;
-}
-
-main {
-  padding: 32px;
-}
-main section {
-  max-width: none;
-}
-h1 {
-  font-size: 26px;
-  text-align: left;
-}
-
-.cards {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-.card,
-#wallet-list li {
-  flex: 1;
-  padding: 18px;
-  border: 1px solid #dbe2de;
-  border-radius: 12px;
-  background: white;
-  color: #4f5d57;
-}
-.card strong {
-  display: block;
-  margin-top: 8px;
-  color: var(--primary);
-  font-size: 26px;
-}
-
-#overview-text {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #4f5d57;
-  text-align: left;
-}
-#overview-search {
-  width: 100%;
-  margin-bottom: 16px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
-}
-th,
-td {
-  padding: 12px;
-  border-bottom: 1px solid #dbe2de;
-  text-align: left;
-}
-
-/* Lists look like the design's tables. */
-#tx-list,
-#pw-list,
-#note-list {
-  gap: 0;
-  overflow: hidden;
-  border-radius: 12px;
-  background: white;
-}
-#tx-list li,
-#pw-list li,
-#note-list li {
-  border: 0;
-  border-bottom: 1px solid #dbe2de;
-  border-radius: 0;
 }
 
 #wallet-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-}
-#wallet-list li {
-  align-content: flex-start;
-}
-#wallet-list input {
-  margin-left: 0;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
 }
 
-#auth {
-  width: 420px;
-}
-#auth h1 {
-  text-align: left;
+#wallet-list input {
+  width: 90px;
 }
