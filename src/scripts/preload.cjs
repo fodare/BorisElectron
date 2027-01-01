@@ -23,4 +23,11 @@ contextBridge.exposeInMainWorld("boris", {
     move: (id, cents) => ipcRenderer.invoke("wallets:move", id, cents),
     remove: (id) => ipcRenderer.invoke("wallets:delete", id),
   },
+  passwords: {
+    list: () => ipcRenderer.invoke("pw:list"),
+    save: (id, data) => ipcRenderer.invoke("pw:save", id, data),
+    remove: (id) => ipcRenderer.invoke("pw:delete", id),
+    generate: () => ipcRenderer.invoke("pw:generate"),
+    copy: (id) => ipcRenderer.invoke("pw:copy", id),
+  },
 });

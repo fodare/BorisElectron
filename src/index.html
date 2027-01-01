@@ -78,7 +78,20 @@
           <ul id="tx-list"></ul>
         </section>
         <section id="wallets" hidden><h1>Wallets</h1></section>
-        <section id="passwords" hidden><h1>Passwords</h1></section>
+        <section id="passwords" hidden>
+          <h1>Passwords</h1>
+          <form id="pw-form">
+            <input name="entryName" placeholder="Name" aria-label="Name" required />
+            <input name="username" placeholder="Username" aria-label="Username" />
+            <input name="password" type="password" placeholder="Password" aria-label="Password" />
+            <button type="button" id="pw-generate">Generate</button>
+            <button type="submit">Save</button>
+            <button type="button" id="pw-clear">Clear</button>
+          </form>
+          <p id="pw-message" role="status"></p>
+          <input id="pw-search" placeholder="Search" aria-label="Search" />
+          <ul id="pw-list"></ul>
+        </section>
         <section id="notes" hidden>
           <h1>Notes</h1>
           <button type="button" id="note-new">New note</button>
@@ -96,6 +109,7 @@
     <script src="./scripts/renderer.js"></script>
     <script src="./scripts/notes.js"></script>
     <script src="./scripts/transactions.js"></script>
+    <script src="./scripts/passwords.js"></script>
     <script src="./scripts/wallets.js"></script>
     <script src="./scripts/auth.js"></script>
   </body>

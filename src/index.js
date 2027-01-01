@@ -7,6 +7,8 @@ import { registerAuthHandlers } from "./main/ipc/auth.js";
 import { registerNoteHandlers } from "./main/ipc/notes.js";
 import { registerTransactionHandlers } from "./main/ipc/transactions.js";
 import { registerWalletHandlers } from "./main/ipc/wallets.js";
+import { registerPasswordHandlers } from "./main/ipc/passwords.js";
+import { startAutoLock } from "./main/autolock.js";
 
 const DEFAULTAPPWIDTH = 800;
 const DEFAULTAPPHEIGHT = 600;
@@ -59,6 +61,8 @@ app.whenReady().then(() => {
     registerNoteHandlers(db);
     registerTransactionHandlers(db);
     registerWalletHandlers(db);
+    registerPasswordHandlers(db);
+    startAutoLock();
     createWindow();
 
     app.on("activate", () => {
