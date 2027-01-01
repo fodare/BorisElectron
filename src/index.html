@@ -33,18 +33,51 @@
         <button type="button" data-view="wallets">Wallets</button>
         <button type="button" data-view="passwords">Passwords</button>
         <button type="button" data-view="notes">Notes</button>
-        <button type="button" id="lock">Lock</button>
+        <button type="button" id="lock">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9" />
+          </svg>
+          Log out
+        </button>
       </nav>
 
       <main>
         <section id="overview"><h1>Overview</h1></section>
-        <section id="transactions" hidden><h1>Transactions</h1></section>
+        <section id="transactions" hidden>
+          <h1>Transactions</h1>
+          <form id="tx-form">
+            <select name="type" aria-label="Type">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+            <input name="amount" placeholder="Amount, e.g. 12,50" aria-label="Amount" required />
+            <input name="date" type="date" aria-label="Date" required />
+            <input name="category" placeholder="Category" aria-label="Category" required />
+            <button type="submit">Save</button>
+            <button type="reset">Clear</button>
+          </form>
+          <p id="tx-error" role="alert"></p>
+          <ul id="tx-list"></ul>
+        </section>
         <section id="wallets" hidden><h1>Wallets</h1></section>
         <section id="passwords" hidden><h1>Passwords</h1></section>
-        <section id="notes" hidden><h1>Notes</h1></section>
+        <section id="notes" hidden>
+          <h1>Notes</h1>
+          <button type="button" id="note-new">New note</button>
+          <ul id="note-list"></ul>
+          <form id="note-form">
+            <label>Title <input id="note-title" required /></label>
+            <label>Note <textarea id="note-text" rows="10"></textarea></label>
+            <p id="note-error" role="alert"></p>
+            <button type="submit">Save</button>
+            <button type="button" id="note-delete" hidden>Delete</button>
+          </form>
+        </section>
       </main>
     </div>
     <script src="./scripts/renderer.js"></script>
+    <script src="./scripts/notes.js"></script>
+    <script src="./scripts/transactions.js"></script>
     <script src="./scripts/auth.js"></script>
   </body>
 </html>

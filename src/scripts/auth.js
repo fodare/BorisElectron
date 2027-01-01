@@ -47,4 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   showScreen();
+
+  document.dispatchEvent(new Event(status === "unlocked" ? "boris:unlocked" : "boris:locked"));
 });

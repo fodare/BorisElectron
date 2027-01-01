@@ -85,3 +85,50 @@ main {
   margin: 0;
   color: #a32231;
 }
+
+#note-list {
+  padding: 0;
+  list-style: none;
+}
+
+#note-list button {
+  margin-bottom: 4px;
+}
+
+#note-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 480px;
+}
+
+#note-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  height: 100vh;
+}
+
+nav #lock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  border: 1px solid rgb(255 255 255 / 40%);
+}
+
+#lock svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

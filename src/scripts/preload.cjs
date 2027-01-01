@@ -5,4 +5,15 @@ contextBridge.exposeInMainWorld("boris", {
   createVault: (password) => ipcRenderer.invoke("auth:create", password),
   unlock: (password) => ipcRenderer.invoke("auth:unlock", password),
   lock: () => ipcRenderer.invoke("auth:lock"),
+  notes: {
+    list: () => ipcRenderer.invoke("notes:list"),
+    create: (note) => ipcRenderer.invoke("notes:create", note),
+    update: (id, note) => ipcRenderer.invoke("notes:update", id, note),
+    remove: (id) => ipcRenderer.invoke("notes:delete", id),
+  },
+  transactions: {
+    list: () => ipcRenderer.invoke("tx:list"),
+    save: (id, data) => ipcRenderer.invoke("tx:save", id, data),
+    remove: (id) => ipcRenderer.invoke("tx:delete", id),
+  },
 });

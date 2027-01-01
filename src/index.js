@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import { mkdirSync } from "node:fs";
 import { openDatabase } from "./main/database.js";
 import { registerAuthHandlers } from "./main/ipc/auth.js";
+import { registerNoteHandlers } from "./main/ipc/notes.js";
+import { registerTransactionHandlers } from "./main/ipc/transactions.js";
 
 const DEFAULTAPPWIDTH = 800;
 const DEFAULTAPPHEIGHT = 600;
@@ -53,6 +55,8 @@ app.whenReady().then(() => {
       return;
     }
     registerAuthHandlers(db);
+    registerNoteHandlers(db);
+    registerTransactionHandlers(db);
     createWindow();
 
     app.on("activate", () => {
