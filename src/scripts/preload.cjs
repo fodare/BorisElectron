@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld("boris", {
   createVault: (password) => ipcRenderer.invoke("auth:create", password),
   unlock: (password) => ipcRenderer.invoke("auth:unlock", password),
   lock: () => ipcRenderer.invoke("auth:lock"),
+  onLocked: (callback) => ipcRenderer.on("auth:locked", () => callback()),
   notes: {
     list: () => ipcRenderer.invoke("notes:list"),
     create: (note) => ipcRenderer.invoke("notes:create", note),

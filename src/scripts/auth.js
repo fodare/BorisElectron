@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     form.reset();
     errorText.textContent = "";
     if (!form.hidden) password.focus();
+    document.dispatchEvent(new Event(status === "unlocked" ? "boris:unlocked" : "boris:locked"));
   }
 
   form.addEventListener("submit", async (event) => {
@@ -47,6 +48,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   showScreen();
-
-  document.dispatchEvent(new Event(status === "unlocked" ? "boris:unlocked" : "boris:locked"));
+  window.boris.onLocked(showScreen);
 });
