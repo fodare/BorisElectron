@@ -2,8 +2,7 @@ name: Build
 on:
   pull_request:
   push:
-    branches: [v2]
-    tags: ["v2.*"]
+    branches: [main]
 permissions:
   contents: read
 
@@ -37,20 +36,26 @@ jobs:
             out/make/**/*.exe
 
   release:
-    if: startsWith(github.ref, 'refs/tags/')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           path: files
           merge-multiple: true
-      - name: Create a draft release
-        run: |
-          shopt -s globstar nullglob
-          gh release create "$GITHUB_REF_NAME" files/**/*.{zip,deb,rpm,exe} \
-            --draft --generate-notes --repo "$GITHUB_REPOSITORY"
+      - name: Release if this version is new
         env:
           GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            echo "$VERSION already has a release. Nothing to do."
+            exit 0
+          fi
+          shopt -s globstar nullglob
+          gh release create "$VERSION" files/**/*.{zip,deb,rpm,exe} \
+            --target "$GITHUB_SHA" --draft --generate-notes
