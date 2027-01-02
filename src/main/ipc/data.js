@@ -19,6 +19,9 @@ export function registerDataHandlers(db) {
       defaultPath: `boris-backup-${date}.db`,
     });
     if (canceled) throw new Error("Cancelled.");
+    if (filePath.startsWith(app.getPath("userData") + path.sep)) {
+      throw new Error("Save the backup outside the app data folder.");
+    }
     exportBackup(db, filePath);
     return "Backup saved.";
   });
