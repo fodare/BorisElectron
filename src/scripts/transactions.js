@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   form.addEventListener("reset", () => (selectedId = null));
-
+  document.querySelector('nav button[data-view="transactions"]').addEventListener("click", load);
   document.addEventListener("boris:unlocked", load);
   document.addEventListener("boris:locked", () => {
     reset();
