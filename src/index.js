@@ -24,6 +24,7 @@ if (!app.isPackaged) {
   app.setPath("userData", path.join(app.getPath("appData"), "boris-dev"));
 }
 let db;
+const iconPath = path.join(__dirname, "..", "assets", "icon.png");
 
 const createWindow = () => {
   const preloadPath = path.join(__dirname, "scripts", "preload.cjs");
@@ -37,6 +38,7 @@ const createWindow = () => {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      icon: iconPath,
     },
   });
 
@@ -71,6 +73,8 @@ app.whenReady().then(() => {
     registerWalletHandlers(db);
     registerPasswordHandlers(db);
     startAutoLock();
+
+    if (!app.isPackaged) app.dock?.setIcon(iconPath);
     createWindow();
 
     app.on("activate", () => {

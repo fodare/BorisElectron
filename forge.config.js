@@ -5,12 +5,13 @@ export default {
   packagerConfig: {
     asar: true,
     executableName: "boris",
+    icon: "./assets/icon",
   },
   rebuildConfig: {},
   makers: [
     {
       name: "@electron-forge/maker-squirrel",
-      config: { exe: "boris.exe" },
+      config: { exe: "boris.exe", setupIcon: "./assets/icon.ico" },
     },
     {
       name: "@electron-forge/maker-zip",
@@ -22,7 +23,7 @@ export default {
     },
     {
       name: "@electron-forge/maker-rpm",
-      config: { options: { bin: "boris" } },
+      config: { options: { bin: "boris", icon: "./assets/icon.png" } },
     },
   ],
   plugins: [
