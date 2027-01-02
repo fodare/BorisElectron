@@ -1,64 +1,45 @@
 {
-  "name": "openops-boris",
-  "version": "0.1.15",
-  "description": "Local electron app to help manage credentials, track finances...",
-  "main": "main.js",
-  "type": "module",
-  "bin": {
-    "boris": "dist/main.js"
-  },
-  "scripts": {
-    "test": "playwright test",
-    "ci-test": "ELECTRON_DISABLE_SANDBOX=1 xvfb-run --auto-servernum -- playwright test",
-    "start": "electron .",
-    "watch": "nodemon --exec electron .",
-    "build": "electron-builder --linux snap",
-    "local-build": "electron-builder build --dir",
-    "fix-sandbox": "sudo chown root:root node_modules/electron/dist/chrome-sandbox && sudo chmod 4755 node_modules/electron/dist/chrome-sandbox",
-    "ci-start": "ELECTRON_DISABLE_SANDBOX=1 electron ."
-  },
-  "icon": "Assets/icon.png",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/fodare/BorisElectron.git"
-  },
-  "keywords": [
-    "power-app"
-  ],
-  "author": "open-ops",
+  "name": "boriselectron",
+  "productName": "Boris",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Private Electron app to help track notes, credentials and finances.",
+  "keywords": [],
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/fodare/BorisElectron/issues"
+  "type": "module",
+  "author": {
+    "name": "däre"
   },
-  "homepage": "https://github.com/fodare/BorisElectron#readme",
+  "main": "./src/index.js",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "release": "electron-forge release",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "dev": "nodemon --exec electron-forge start",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.1"
+  },
   "devDependencies": {
-    "@playwright/test": "^1.55.1",
-    "electron": "^37.2.3",
-    "electron-builder": "^23.6.0",
-    "nodemon": "^3.1.10"
-  },
-  "build": {
-    "appId": "com.openops.boris",
-    "productName": "Boris",
-    "icon": "Assets/Boris.png",
-    "files": [
-      "dist/**/*",
-      "Assets/**/*",
-      "Components/**/*",
-      "Data/**/*",
-      "Pages/**/*",
-      "Scripts/**/*",
-      "main.js",
-      "package.json"
-    ],
-    "directories": {
-      "buildResources": "Assets"
-    },
-    "linux": {
-      "target": [
-        "snap"
-      ],
-      "category": "Utility"
-    }
+    "@electron-forge/cli": "^8.1.2",
+    "@electron-forge/maker-deb": "^8.1.2",
+    "@electron-forge/maker-rpm": "^8.1.2",
+    "@electron-forge/maker-squirrel": "^8.1.2",
+    "@electron-forge/maker-zip": "^8.1.2",
+    "@electron-forge/plugin-auto-unpack-natives": "^8.1.2",
+    "@electron-forge/plugin-fuses": "^8.1.2",
+    "@electron/fuses": "^2.1.3",
+    "@eslint/js": "^10.0.1",
+    "electron": "45.8.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "nodemon": "^3.1.15",
+    "prettier": "^3.10.3"
   }
 }

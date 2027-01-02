@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data:;
+    connect-src 'self';
+  "
+    />
+    <link rel="stylesheet" href="./styling/style.css" />
+    <title>Boris</title>
+  </head>
+  <body>
+    <form id="auth" hidden>
+      <h1 id="auth-title">Boris</h1>
+      <p id="auth-help" hidden>If you forget this password, your data cannot be recovered.</p>
+      <label>Master password <input id="password" type="password" required /></label>
+      <label id="repeat-field" hidden>Repeat password <input id="repeat" type="password" /></label>
+      <p id="auth-error" role="alert"></p>
+      <button type="submit" id="auth-submit">Unlock</button>
+    </form>
+
+    <div id="app" hidden>
+      <nav>
+        <strong class="brand">Boris</strong>
+        <button type="button" data-view="overview">Overview</button>
+        <button type="button" data-view="transactions">Transactions</button>
+        <button type="button" data-view="wallets">Wallets</button>
+        <button type="button" data-view="passwords">Passwords</button>
+        <button type="button" data-view="notes">Notes</button>
+        <button type="button" data-view="settings">Settings</button>
+        <button type="button" id="lock">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9" />
+          </svg>
+          Log out
+        </button>
+        <small id="app-version"></small>
+      </nav>
+
+      <main>
+        <section id="overview">
+          <h1>Overview</h1>
+          <p id="overview-text"></p>
+          <div class="cards">
+            <div class="card">Total balance<strong id="card-balance"></strong></div>
+            <div class="card">Income this month<strong id="card-income"></strong></div>
+            <div class="card">Spending this month<strong id="card-spending"></strong></div>
+          </div>
+          <input
+            id="overview-search"
+            type="search"
+            placeholder="Search by category or amount"
+            aria-label="Search by category or amount"
+          />
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="overview-rows"></tbody>
+          </table>
+          <p id="overview-empty" hidden>No matching transactions.</p>
+        </section>
+        <section id="wallets" hidden>
+          <h1>Wallets</h1>
+          <p id="wallet-summary"></p>
+          <div class="actions">
+            <button type="button" id="wallet-new" class="primary">New wallet</button>
+            <button type="button" data-wallet-action="setAside">Set aside</button>
+            <button type="button" data-wallet-action="spend">Spend from wallet</button>
+            <button type="button" data-wallet-action="release">Release</button>
+            <button type="button" data-wallet-action="target">Set target</button>
+          </div>
+          <form id="wallet-form" hidden>
+            <input
+              name="walletName"
+              placeholder="Name, e.g. Building a home"
+              aria-label="Wallet name"
+              required
+            />
+            <input name="target" placeholder="Target amount" aria-label="Target amount" required />
+            <button type="submit">Add wallet</button>
+            <button type="button" data-wallet-cancel>Cancel</button>
+          </form>
+          <form id="wallet-action" hidden>
+            <strong id="wallet-action-name"></strong>
+            <select name="wallet" aria-label="Wallet" required></select>
+            <input name="amount" placeholder="Amount" aria-label="Amount" required />
+            <button type="submit">Confirm</button>
+            <button type="button" data-wallet-cancel>Cancel</button>
+          </form>
+          <p id="wallet-error" role="alert"></p>
+          <ul id="wallet-list"></ul>
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Action</th>
+                <th>Wallet</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="wallet-history"></tbody>
+          </table>
+        </section>
+
+        <section id="transactions" hidden>
+          <h1>Transactions</h1>
+          <form id="tx-form">
+            <select name="type" aria-label="Type">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+            <input name="amount" placeholder="Amount, e.g. 12,50" aria-label="Amount" required />
+            <input name="date" type="date" aria-label="Date" required />
+            <input name="category" placeholder="Category" aria-label="Category" required />
+            <button type="submit">Save</button>
+            <button type="reset">Clear</button>
+          </form>
+          <p id="tx-error" role="alert"></p>
+          <div class="head">
+            <span>Date</span><span>Category</span><span>Amount</span><span>Actions</span>
+          </div>
+          <ul id="tx-list"></ul>
+        </section>
+        <section id="passwords" hidden>
+          <h1>Passwords</h1>
+          <form id="pw-form">
+            <input name="entryName" placeholder="Name" aria-label="Name" required />
+            <input name="username" placeholder="Username" aria-label="Username" />
+            <input name="password" type="password" placeholder="Password" aria-label="Password" />
+            <button type="button" id="pw-generate">Generate</button>
+            <button type="submit">Save</button>
+            <button type="button" id="pw-clear">Clear</button>
+          </form>
+          <p id="pw-message" role="status"></p>
+          <input id="pw-search" placeholder="Search" aria-label="Search" />
+          <div class="head">
+            <span>Name</span><span>Username</span><span>Password</span><span>Actions</span>
+          </div>
+          <ul id="pw-list"></ul>
+        </section>
+        <section id="notes" hidden>
+          <h1>Notes</h1>
+          <button type="button" id="note-new">New note</button>
+          <ul id="note-list"></ul>
+          <form id="note-form">
+            <label>Title <input id="note-title" required /></label>
+            <label>Note <textarea id="note-text" rows="10"></textarea></label>
+            <p id="note-error" role="alert"></p>
+            <button type="submit">Save</button>
+            <button type="button" id="note-delete" hidden>Delete</button>
+          </form>
+        </section>
+        <section id="settings" hidden>
+          <h1>Settings</h1>
+          <p>Backups stay encrypted with your master password.</p>
+          <p><button type="button" id="export" class="primary">Export backup</button></p>
+          <p>Restore replaces all data in this app.</p>
+          <p>
+            <input
+              id="backup-password"
+              type="password"
+              placeholder="Backup's password"
+              aria-label="Backup's password"
+            />
+            <button type="button" id="restore">Restore backup</button>
+          </p>
+          <p>Import from the old Boris app (choose the folder with password.enc).</p>
+          <p>
+            <input
+              id="old-password"
+              type="password"
+              placeholder="Old master password"
+              aria-label="Old master password"
+            />
+            <button type="button" id="import">Import old files</button>
+          </p>
+          <p id="data-message" role="status"></p>
+          <h2>Application Data</h2>
+          <p class="path">App data folder: <code id="data-folder"></code></p>
+          <p class="path">Database: <code id="database-file"></code></p>
+        </section>
+      </main>
+    </div>
+    <script src="./scripts/renderer.js"></script>
+    <script src="./scripts/overview.js"></script>
+    <script src="./scripts/notes.js"></script>
+    <script src="./scripts/transactions.js"></script>
+    <script src="./scripts/passwords.js"></script>
+    <script src="./scripts/wallets.js"></script>
+    <script src="./scripts/ui.js"></script>
+    <script src="./scripts/settings.js"></script>
+    <script src="./scripts/auth.js"></script>
+  </body>
+</html>

@@ -1,95 +1,60 @@
-[![build_and_publish_snap](https://github.com/fodare/BorisElectron/actions/workflows/build-test-release.yaml/badge.svg)](https://github.com/fodare/BorisElectron/actions/workflows/build-test-release.yaml)
+# Boris
 
-# 🔐 Boris
+Boris is an offline desktop app for keeping passwords, tracking money and writing notes. Your data stays on your computer, encrypted with a master password.
 
-A secure, offline-first desktop app built with **Electron** to help manage **passwords/accounts**, track **finances**, and take **personal notes** — all encrypted and stored locally.
+It is built with Electron for macOS, Linux and Windows. This is version 2 of my earlier [Tkinter app](https://github.com/fodare/Boris).
 
-This project is a updated version of my initial [tk-inter implementation](https://github.com/fodare/Boris).
+## Before you use it
 
-## ✨ Features
+Boris is a personal project and has not had a security audit. **Try it with made-up data and read the code before you trust it with anything sensitive.**
 
-- 🔐 **Master Password Login** – Secure all access behind a master password with strong encryption.
-- 📦 **Credential Manager** – CRUD credentials.
-- 🖱️ **Mouse & Keyboard Shortcuts** – Double-click, copy, delete, esc and more.
-- 📁 **100% Offline** – Files are stored locally on your machine.
-- 💰 **Finance Tracker (Coming Soon)**
-- ✍️ **Secure Notes (Planned)**
+- If you forget your master password, your data cannot be recovered. There is no reset.
+- The master password cannot be changed yet.
+- Keep an exported backup on another device.
+- Please note encryption cannot protect you from malware on your own computer.
 
----
+## What it does
 
-## 🔁 User Interactions & Shortcuts
+- **Overview:** balance, monthly income and spending, and search by category or amount.
+- **Transactions:** add, edit and delete income and expenses, in euros.
+- **Wallets:** set money aside for goals, spend from them and follow progress.
+- **Passwords:** save, search and generate passwords. A copied password is cleared from the clipboard after 30 seconds, though clipboard history tools may keep it.
+- **Notes:** write and search private notes.
+- **Settings:** export and restore backups, and import data from the previous version(s).
 
-- **Mouse**
-  - 🔁 *Double-click* a credential row → Opens the update modal
-  - 🖱 *Click* a table cell → Selects for interaction
+Boris locks after 5 minutes without keyboard or mouse use, and when the computer sleeps or the screen locks.
 
-- **Keyboard**
+## Your data
 
-  - ⌘/Ctrl + **C** → Copies selected cell (clipboard auto-clears in 3 seconds)
-  - **Delete** → Deletes selected entry after confirmation
-  - **ESC** → Closes focused window except main window.
+Records are stored in a local SQLite database and encrypted with AES-256-GCM. The key is protected by your master password using scrypt.
 
-## 📸 Screenshots
+## Install
 
-> *Coming soon!*
+Download the build for your system from the [Releases page](https://github.com/fodare/BorisElectron/releases).
 
-## 🛠️ Tech Stack
+The [Snap Store package](https://snapcraft.io/openops-boris) is an older version.
 
-- **Electron** – Cross-platform desktop shell
-- **Node.js** – Runtime & backend logic
-- **Preload Scripts** – Secure IPC communication
-- **AES-GCM Encryption** – Local encryption using `crypto` module
-- **Vanilla HTML/CSS/JS** – Clean and simple UI layer
+## Run from source
 
-## 🚀 Getting Started
-
-### Local development
-
-#### 1. Clone the repository
+You need Node.js 24.
 
 ```bash
 git clone https://github.com/fodare/BorisElectron.git
 cd BorisElectron
-```
-
-#### 2. Install dependencies
-
-```bash
 npm install
+npm start
 ```
 
-#### 3. Lauch the app
+`npm start` uses a separate development database, so you dev data does not corrupt live data.
+
+Other commands:
 
 ```bash
-npm run start
-# For automatic re-reun on file changes, run...
-npm run watch
+npm test        # runs the tests
+npm run lint    # checks the code
+npm run make    # builds installers for your system
 ```
 
-### Installation
+## License
 
-[![Get it from the Snap Store](https://snapcraft.io/en/dark/install.svg)](https://snapcraft.io/openops-boris)
-
-## 🔒 Security Overview
-
-This is a personal-use app. For production-scale use, consider a full security audit.
-
-## 📌 Roadmap
-
-- [x] Master password authentication.
-- [x] Add/update/delete credentials.
-- [x] Local AES encryption.
-- [x] Hotkey support.
-- [ ] Secure notes (Markdown editor).
-- [x] Local finance tracker.
-- [ ] Export/import (encrypted backup).
-- [x] Auto-lock on inactivity (5 min inactivity trigger).
-- [ ] Dark mode toggle.
-
-## 🤝 Contributing
-
-Pull requests, feedback, and ideas are welcome. If you’d like to collaborate, feel free to fork the repo and open an issue or PR.
-
-## 📄 License
-
-This project is licensed under the MIT License. Feel free to use, modify, and distribute as needed.
+MIT
