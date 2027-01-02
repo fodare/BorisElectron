@@ -149,3 +149,4 @@ out/
 # Local VS code files
 .vscode/
 local.txt
+.DS_Store
